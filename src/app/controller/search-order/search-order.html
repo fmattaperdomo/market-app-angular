@@ -1,0 +1,36 @@
+<div class="container">
+  <h1>Orders of {{username}}</h1>
+  <br><br>
+  <table class="table" *ngFor="let p of orders">
+    <thead class="table-info">
+      <tr>
+        <th scope="col">Date: {{p.date}}  - Status:  {{p.status}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="col">
+          <table class="table">
+            <thead class="thead-dark">
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let it of p.carItems">
+                <th>{{it.product.name}}</th>
+                <td>{{it.quantity}}</td>
+                <td>{{it.quantity*it.product.price}}</td>
+              </tr>
+            </tbody>
+          </table>
+
+
+        </th>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
